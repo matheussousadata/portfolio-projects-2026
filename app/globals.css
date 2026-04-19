@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #0a0f1e;
+  --foreground: #ffffff;
+  --card: #0d1528;
+  --card-foreground: #ffffff;
+  --popover: #0d1528;
+  --popover-foreground: #ffffff;
+  --primary: #c41e3a;
+  --primary-foreground: #ffffff;
+  --secondary: #1a2744;
+  --secondary-foreground: #ffffff;
+  --muted: #1e2d45;
+  --muted-foreground: #8899aa;
+  --accent: #2dd4bf;
+  --accent-foreground: #0a0f1e;
+  --destructive: #c41e3a;
+  --destructive-foreground: #ffffff;
+  --border: #1e3a5f;
+  --input: #1e2d45;
+  --ring: #2dd4bf;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: 'IBM Plex Mono', 'Geist', monospace;
+  --font-mono: 'Space Mono', 'IBM Plex Mono', monospace;
+  --font-display: 'Bebas Neue', 'Impact', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0f1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3a5f;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2dd4bf;
+}
+
+/* Blue glow background effect */
+.blue-glow {
+  background: radial-gradient(ellipse at center, rgba(30, 58, 95, 0.4) 0%, transparent 70%);
+}
+
+/* Section blue side glow */
+.side-glow-left {
+  box-shadow: inset 80px 0 120px -60px rgba(30, 100, 150, 0.3);
+}
+
+.side-glow-right {
+  box-shadow: inset -80px 0 120px -60px rgba(30, 100, 150, 0.3);
+}
+
+/* Red arc glow */
+.red-arc-glow {
+  filter: drop-shadow(0 0 20px rgba(196, 30, 58, 0.6));
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(196, 30, 58, 0.4);
+  color: #ffffff;
+}
